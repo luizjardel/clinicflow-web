@@ -1,5 +1,6 @@
 
 import { useNavigate, NavLink, Outlet } from 'react-router-dom'
+
 import {
   LayoutDashboard,
   Stethoscope,
@@ -25,35 +26,37 @@ function AdminLayout() {
       label: 'Dashboard',
       icon: LayoutDashboard,
       path: '/admin',
-      active: true,
     },
     {
       label: 'Médicos',
       icon: Stethoscope,
+      path: '/admin/medicos',
     },
     {
       label: 'Pacientes',
       icon: Users,
+      path: '/admin/pacientes',
     },
     {
       label: 'Recepcionistas',
       icon: UserRound,
+      path: '/admin/recepcionistas',
     },
     {
       label: 'Especialidades',
       icon: ClipboardList,
+      path: '/admin/especialidades',
     },
     {
       label: 'Agendamentos',
       icon: CalendarDays,
+      path: '/admin/agendamentos',
     },
   ]
 
   return (
     <div className="flex min-h-screen bg-slate-100">
-      {/* Sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-20 flex w-64 flex-col bg-white border-r border-slate-200">
-
+      <aside className="fixed inset-y-0 left-0 z-20 flex w-64 flex-col border-r border-slate-200 bg-white">
         <div className="flex h-20 items-center gap-3 border-b border-slate-200 px-6">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white">
             <HeartPulse size={24} />
@@ -79,26 +82,20 @@ function AdminLayout() {
 
             return (
               <div key={item.label}>
-                {item.path ? (
-                  <NavLink
-                    to={item.path}
-                    className={({ isActive }) =>
-                      `flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition ${isActive
+                <NavLink
+                  to={item.path}
+                  end={item.path === '/admin'}
+                  className={({ isActive }) =>
+                    `flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition ${
+                      isActive
                         ? 'bg-blue-50 text-blue-600'
                         : 'text-slate-600 hover:bg-slate-50'
-                      }`
-                    }
-                  >
-                    <Icon size={20} />
-                    {item.label}
-                  </NavLink>
-                ) : (
-                  <div className="flex cursor-not-allowed items-center gap-3 rounded-lg px-3 py-3 text-sm text-slate-400">
-                    <Icon size={20} />
-                    {item.label}
-                    <span className="ml-auto text-xs">Em breve</span>
-                  </div>
-                )}
+                    }`
+                  }
+                >
+                  <Icon size={20} />
+                  {item.label}
+                </NavLink>
               </div>
             )
           })}
@@ -115,9 +112,7 @@ function AdminLayout() {
         </div>
       </aside>
 
-      {/* Conteúdo principal */}
       <div className="ml-64 flex min-h-screen flex-1 flex-col">
-
         <header className="flex h-20 items-center justify-between border-b border-slate-200 bg-white px-8">
           <div>
             <h2 className="text-lg font-semibold text-slate-800">
@@ -129,7 +124,11 @@ function AdminLayout() {
           </div>
 
           <div className="flex items-center gap-5">
-            <button className="relative text-slate-500 hover:text-blue-600">
+            <button
+              type="button"
+              aria-label="Notificações"
+              className="relative text-slate-500 hover:text-blue-600"
+            >
               <Bell size={21} />
             </button>
 

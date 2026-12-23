@@ -1,24 +1,28 @@
 
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { useState } from 'react'
-
-import Login from './pages/Login/Login'
-import Dashboard from './pages/Dashboard/Dashboard'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 
 import ProtectedRoute from './components/ProtectedRoute'
 import AdminLayout from './components/layout/AdminLayout'
+
+import Login from './pages/Login/Login'
+import Dashboard from './pages/Dashboard/Dashboard'
+import Patients from './pages/Patients/Patients'
+import Doctors from './pages/Doctor/Doctors'
+import Specialties from './pages/Specialties/Specialties'
+import Appointments from './pages/Appointments/Appointments'
+import Receptionists from './pages/Receptionists/Receptionists'
 
 function App() {
   const [darkMode, setDarkMode] = useState(false)
 
   function handleToggleTheme() {
-    setDarkMode(current => !current)
+    setDarkMode((current) => !current)
   }
 
   return (
     <BrowserRouter>
       <Routes>
-        {/* Página de login */}
         <Route
           path="/login"
           element={
@@ -29,17 +33,25 @@ function App() {
           }
         />
 
-        {/* Rotas protegidas */}
         <Route element={<ProtectedRoute />}>
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<Dashboard />} />
+            <Route path="pacientes" element={<Patients />} />
+            <Route path="medicos" element={<Doctors />} />
+            <Route path="especialidades" element={<Specialties />} />
+            <Route path="agendamentos" element={<Appointments />} />
+            <Route path="recepcionistas" element={<Receptionists />} />
           </Route>
         </Route>
 
-        {/* Redirecionamento padrão */}
+        <Route
+          path="/"
+          element={<Navigate to="/admin" replace />}
+        />
+
         <Route
           path="*"
-          element={<Navigate to="/login" replace />}
+          element={<Navigate to="/admin" replace />}
         />
       </Routes>
     </BrowserRouter>
