@@ -4,6 +4,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 
 import ProtectedRoute from './components/ProtectedRoute'
 import AdminLayout from './components/layout/AdminLayout'
+import ReceptionistLayout from './components/layout/ReceptionistLayout'
 
 import Login from './pages/Login/Login'
 import Dashboard from './pages/Dashboard/Dashboard'
@@ -23,6 +24,7 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Login */}
         <Route
           path="/login"
           element={
@@ -33,7 +35,8 @@ function App() {
           }
         />
 
-        <Route element={<ProtectedRoute />}>
+        {/* Área administrativa */}
+        <Route element={<ProtectedRoute allowedRoles={['ADMIN']} />}>
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<Dashboard />} />
             <Route path="pacientes" element={<Patients />} />
@@ -44,6 +47,18 @@ function App() {
           </Route>
         </Route>
 
+        {/* Área da recepcionista */}
+        <Route element={<ProtectedRoute allowedRoles={['RECEPTIONIST']} />}>
+          <Route path="/recepcionista" element={<ReceptionistLayout />}>
+            <Route index element={<Dashboard />} />
+            <Route path="pacientes" element={<Patients />} />
+            <Route path="medicos" element={<Doctors />} />
+            <Route path="especialidades" element={<Specialties />} />
+            <Route path="agendamentos" element={<Appointments />} />
+          </Route>
+        </Route>
+
+        {/* Redirecionamentos */}
         <Route
           path="/"
           element={<Navigate to="/admin" replace />}

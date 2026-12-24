@@ -1,9 +1,11 @@
 
 import { useState, type FormEvent } from 'react'
+import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import { Moon, Sun, Plus } from 'lucide-react'
+
 import medicine from '../../assets/images/medicine.svg'
-import { login } from '../../services/authService'
+import { login, getUserRole } from '../../services/authService'
 
 interface LoginProps {
   darkMode: boolean
@@ -15,6 +17,8 @@ interface ApiErrorResponse {
 }
 
 function Login({ darkMode, onToggleTheme }: LoginProps) {
+  const navigate = useNavigate()
+
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
@@ -31,17 +35,32 @@ function Login({ darkMode, onToggleTheme }: LoginProps) {
     try {
       const response = await login({ email, password })
 
+      const role = getUserRole(response.accessToken)
+
+      if (!role) {
+        throw new Error('Não foi possível identificar o perfil do usuário.')
+      }
+
       sessionStorage.setItem('clinicflow_token', response.accessToken)
 
       setSuccess('Autenticação realizada com sucesso!')
       setPassword('')
+
+      const destination =
+        role === 'ADMIN' ? '/admin' : '/recepcionista'
+
+      navigate(destination, { replace: true })
     } catch (err) {
+      sessionStorage.removeItem('clinicflow_token')
+
       if (axios.isAxiosError<ApiErrorResponse>(err)) {
         const message = err.response?.data?.message
 
         setError(
           message || 'Não foi possível entrar. Verifique suas credenciais.'
         )
+      } else if (err instanceof Error) {
+        setError(err.message)
       } else {
         setError('Ocorreu um erro inesperado. Tente novamente.')
       }
